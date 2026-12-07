@@ -1,0 +1,488 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>html{color-scheme:light dark}body{margin:0}</style>
+<title>Villagio dos Eucaliptos | Calim e Magrão</title>
+<meta name="description" content="Sobrados de 2 dormitórios com suíte e quintal privativo em Medeiros, Jundiaí, perto da Serra do Japi. Restam poucas unidades.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Figtree:wght@400;500;600;700&display=swap">
+<style>
+/* Layout: mobile-first, uma coluna. Hero com foto de fundo, faixa de urgência,
+   carrossel do decorado, quintal e sobrado em destaque, lazer em grade de fotos. */
+:root {
+  --bg: #f3f6f1;
+  --bg-alt: #e6ede4;
+  --fg: #15291f;
+  --muted: #4c6155;
+  --deep: #123a2c;
+  --deep-fg: #eef5ee;
+  --deep-muted: #b4cbbb;
+  --accent: #ffc83d;
+  --accent-fg: #1d2a14;
+  --wa: #1fa855;
+  --line: #c9d6c9;
+  --card: #ffffff;
+  --serra2: #5f9078;
+  --font-display: "Bricolage Grotesque", "Trebuchet MS", system-ui, sans-serif;
+  --font-body: "Figtree", system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #0e1a14; --bg-alt: #13241b; --fg: #e8f1e9; --muted: #a2b8a9;
+    --deep: #0a2a1f; --deep-fg: #eef5ee; --deep-muted: #a7c0b0;
+    --card: #162a20; --line: #27402f; --serra2: #244a3b;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #0e1a14; --bg-alt: #13241b; --fg: #e8f1e9; --muted: #a2b8a9;
+  --deep: #0a2a1f; --deep-fg: #eef5ee; --deep-muted: #a7c0b0;
+  --card: #162a20; --line: #27402f; --serra2: #244a3b;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  background: var(--bg); color: var(--fg);
+  font-family: var(--font-body); font-size: 17px; line-height: 1.6;
+  padding-block: 0 80px;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before {
+  content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px);
+  z-index: 30; background: var(--deep);
+}
+h1, h2, h3 { font-family: var(--font-display); line-height: 1.08; text-wrap: balance; margin: 0; letter-spacing: -0.01em; }
+p { margin: 0; }
+a { color: inherit; }
+figure { margin: 0; }
+img { display: block; max-width: 100%; height: auto; }
+.wrap { max-width: 1040px; margin: 0 auto; }
+.band { margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px))); padding-inline: max(16px, env(safe-area-inset-left, 0px)); }
+.eyebrow { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+.on-deep .eyebrow { color: var(--deep-muted); }
+section { padding-block: 64px; }
+
+/* topo */
+.top {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 20;
+  background: var(--deep); color: var(--deep-fg);
+  margin-inline: calc(-1 * max(16px, env(safe-area-inset-left, 0px)));
+  padding: 10px max(16px, env(safe-area-inset-right, 0px)) 10px max(16px, env(safe-area-inset-left, 0px));
+}
+.top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.brand { font-family: var(--font-display); font-weight: 800; font-size: 1.05rem; line-height: 1.15; }
+.brand small { display: block; font-family: var(--font-body); font-weight: 500; font-size: 0.72rem; letter-spacing: 0.08em; color: var(--deep-muted); }
+
+/* botões */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  font: 700 1rem/1.2 var(--font-body); text-decoration: none; cursor: pointer;
+  padding: 15px 22px; border-radius: 999px; border: 2px solid transparent;
+  transition: transform .15s ease;
+}
+.btn:hover { transform: translateY(-2px); }
+.btn:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.btn-main { background: var(--accent); color: var(--accent-fg); box-shadow: 0 6px 0 rgba(0,0,0,.18); }
+.btn-ghost { border-color: currentColor; background: transparent; }
+.btn-sm { padding: 9px 16px; font-size: 0.9rem; background: var(--accent); color: var(--accent-fg); }
+.wa-ico { width: 20px; height: 20px; flex: none; }
+
+/* hero com foto de fundo */
+.hero {
+  color: var(--deep-fg); padding-block: 44px 60px;
+  background:
+    linear-gradient(180deg, rgba(10,42,31,.72) 0%, rgba(10,42,31,.86) 100%),
+    var(--deep) url("img/quintal.jpg") center / cover no-repeat;
+}
+.hero .wrap { max-width: 760px; margin-left: 0; }
+@media (min-width: 1100px) { .hero .wrap { margin-left: auto; max-width: 1040px; } .hero .copy { max-width: 700px; } }
+.pill {
+  display: inline-flex; align-items: center; gap: 10px; background: var(--accent); color: var(--accent-fg);
+  font-weight: 800; font-size: 0.85rem; letter-spacing: .06em; text-transform: uppercase;
+  padding: 8px 16px; border-radius: 999px;
+}
+.pill i { width: 9px; height: 9px; border-radius: 50%; background: #c62828; display: inline-block; }
+@media (prefers-reduced-motion: no-preference) { .pill i { animation: blink 1.6s ease-in-out infinite; } @keyframes blink { 50% { opacity: .25; } } }
+.hero h1 { margin-top: 18px; font-size: clamp(2.3rem, 9vw, 4.4rem); font-weight: 800; }
+.hero h1 em { font-style: normal; color: var(--accent); }
+.hero .lead { margin-top: 18px; font-size: 1.15rem; color: #dbe9df; max-width: 34em; }
+.offer {
+  margin-top: 26px; max-width: 460px; border: 2px solid var(--accent); border-radius: 20px;
+  padding: 18px 20px; background: rgba(10,42,31,.6);
+}
+.offer .from { font-size: .85rem; letter-spacing: .08em; text-transform: uppercase; color: var(--deep-muted); }
+.offer b { display: block; font-family: var(--font-display); font-size: 2.3rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; line-height: 1.1; }
+.offer p { margin-top: 6px; font-size: .98rem; }
+.cta-row { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 14px; }
+.badges { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 8px; list-style: none; padding: 0; }
+.badges li { border: 1px solid rgba(255,255,255,.35); border-radius: 999px; padding: 6px 14px; font-size: 0.88rem; }
+
+/* faixa de urgência */
+.urgent { background: var(--accent); color: var(--accent-fg); padding-block: 18px; }
+.urgent .wrap { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; }
+.urgent p { font-family: var(--font-display); font-weight: 800; font-size: 1.15rem; line-height: 1.2; }
+.urgent p span { display: block; font-family: var(--font-body); font-weight: 600; font-size: .95rem; }
+.urgent .btn { background: var(--deep); color: var(--deep-fg); padding: 12px 22px; }
+
+/* títulos */
+.big { font-size: clamp(1.9rem, 6.5vw, 3.1rem); font-weight: 800; }
+.lede { margin-top: 16px; font-size: 1.15rem; color: var(--muted); max-width: 36em; }
+.alt { background: var(--bg-alt); }
+
+/* carrossel do decorado */
+.rail {
+  margin-top: 28px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory;
+  padding-bottom: 12px; -webkit-overflow-scrolling: touch;
+}
+.rail:focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; border-radius: 16px; }
+.rail figure { flex: 0 0 min(84%, 440px); min-width: 0; scroll-snap-align: start; }
+.rail img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 18px; }
+figcaption { margin-top: 8px; font-weight: 600; font-size: .95rem; }
+.rail-ctl { margin-top: 14px; display: flex; align-items: center; gap: 10px; }
+.rail-ctl button {
+  width: 46px; height: 46px; border-radius: 50%; border: 2px solid var(--deep); background: transparent;
+  color: var(--fg); font-size: 1.2rem; cursor: pointer;
+}
+.rail-ctl button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+.rail-ctl span { color: var(--muted); font-size: .9rem; }
+.note-img { margin-top: 10px; font-size: .8rem; color: var(--muted); }
+
+/* quintal */
+.grid { display: grid; gap: 16px; margin-top: 32px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 20px; padding: 22px; }
+.card h3 { font-size: 1.2rem; margin-bottom: 8px; }
+.card p { color: var(--muted); font-size: 0.98rem; }
+.split { display: grid; gap: 28px; align-items: center; }
+.split img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 22px; }
+.compare { margin-top: 28px; display: grid; gap: 12px; }
+.compare > div { border-radius: 18px; padding: 18px 20px; }
+.compare .no { background: var(--bg-alt); color: var(--muted); }
+.compare .yes { background: var(--deep); color: var(--deep-fg); }
+.compare strong { font-family: var(--font-display); display: block; font-size: 1.05rem; margin-bottom: 4px; }
+
+/* sobrado */
+.floors { display: grid; gap: 14px; margin-top: 32px; }
+.floor { border-radius: 22px; padding: 22px; border: 2px solid var(--deep); background: var(--card); }
+.floor.up { background: var(--deep); color: var(--deep-fg); }
+.floor h3 { font-size: 1.25rem; }
+.floor .tag { font-size: 0.74rem; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; opacity: .75; }
+.floor ul { list-style: none; padding: 0; margin: 14px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+.floor li { border: 1px solid currentColor; border-radius: 10px; padding: 6px 12px; font-size: 0.92rem; opacity: .92; }
+.floor p { margin-top: 12px; font-size: .98rem; opacity: .9; }
+.floor .pics { margin-top: 16px; display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.floor .pics.one { grid-template-columns: minmax(0, 1fr); }
+.floor .pics img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: 14px; }
+.floor .pics.one img { aspect-ratio: 3 / 2; }
+
+/* serra */
+.serra { position: relative; background: var(--deep); color: var(--deep-fg); overflow: hidden; }
+.serra .wrap { position: relative; z-index: 1; padding-bottom: 110px; }
+.serra p.lede { color: var(--deep-muted); }
+.serra svg.ridge { position: absolute; inset: auto 0 0 0; width: 100%; height: 38%; min-height: 140px; opacity: .5; z-index: 0; }
+.facts { margin-top: 30px; display: grid; gap: 12px; }
+.facts div { border-left: 4px solid var(--accent); padding: 4px 0 4px 16px; }
+.facts b { display: block; font-family: var(--font-display); font-size: 1.1rem; }
+.facts span { color: var(--deep-muted); font-size: .97rem; }
+
+/* lazer */
+.lazer { margin-top: 30px; display: flex; flex-wrap: wrap; justify-content: center; gap: 18px 12px; }
+.lazer figure { flex: 0 0 calc(50% - 6px); min-width: 0; }
+.lazer img { width: 100%; aspect-ratio: 189 / 114; object-fit: cover; border-radius: 14px; }
+.lazer figcaption { text-align: center; font-size: .9rem; line-height: 1.3; }
+.chips { margin-top: 26px; display: flex; flex-wrap: wrap; gap: 10px; list-style: none; padding: 0; }
+.chips li { background: var(--card); border: 1px solid var(--line); border-radius: 999px; padding: 8px 16px; font-weight: 600; font-size: .92rem; }
+.chips-title { margin-top: 30px; font-weight: 700; }
+.numbers { margin-top: 34px; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.numbers div { background: var(--deep); color: var(--deep-fg); border-radius: 18px; padding: 18px; }
+.numbers b { display: block; font-family: var(--font-display); font-size: 1.7rem; font-weight: 800; color: var(--accent); font-variant-numeric: tabular-nums; }
+.numbers span { font-size: .9rem; color: var(--deep-muted); }
+
+/* passos */
+.steps { margin-top: 30px; display: grid; gap: 14px; counter-reset: s; list-style: none; padding: 0; }
+.steps li { counter-increment: s; background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px 18px 18px 64px; position: relative; }
+.steps li::before {
+  content: counter(s); position: absolute; left: 16px; top: 16px; width: 34px; height: 34px; border-radius: 50%;
+  background: var(--accent); color: var(--accent-fg); display: grid; place-items: center;
+  font: 800 1rem var(--font-display);
+}
+.steps b { display: block; font-family: var(--font-display); font-size: 1.1rem; }
+.steps span { color: var(--muted); font-size: .97rem; }
+.local { margin-top: 22px; color: var(--muted); font-size: .97rem; }
+
+/* fecho */
+.final { background: var(--deep); color: var(--deep-fg); text-align: center; }
+.final .big { max-width: 16em; margin-inline: auto; }
+.final .lede { color: var(--deep-muted); margin-inline: auto; }
+.final .cta-row { justify-content: center; }
+.final .pill { margin-bottom: 18px; }
+.phone { margin-top: 18px; color: var(--deep-muted); font-size: .98rem; }
+.phone b { color: var(--deep-fg); font-variant-numeric: tabular-nums; }
+
+footer { padding-block: 36px 24px; color: var(--muted); font-size: .85rem; }
+footer .who { font-family: var(--font-display); font-weight: 700; color: var(--fg); font-size: 1rem; margin-bottom: 8px; }
+footer p + p { margin-top: 10px; }
+
+/* botão flutuante */
+.float {
+  position: fixed; z-index: 25;
+  right: calc(16px + env(safe-area-inset-right, 0px));
+  bottom: calc(16px + env(safe-area-inset-bottom, 0px));
+  background: var(--wa); color: #fff; border-radius: 999px; padding: 14px 20px;
+  font: 700 0.98rem var(--font-body); text-decoration: none; display: inline-flex; gap: 10px; align-items: center;
+  box-shadow: 0 8px 24px rgba(0,0,0,.28);
+}
+.float:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; }
+@media (prefers-reduced-motion: no-preference) {
+  .float { animation: pulse 2.8s ease-in-out infinite; }
+  @keyframes pulse { 0%,100% { transform: scale(1); } 50% { transform: scale(1.05); } }
+}
+
+@media (min-width: 760px) {
+  body { font-size: 18px; }
+  .grid.three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .split { grid-template-columns: 1.05fr 1fr; gap: 44px; }
+  .compare { grid-template-columns: 1fr 1fr; }
+  .floors { grid-template-columns: 1fr 1fr; }
+  .facts { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .lazer figure { flex-basis: calc(25% - 9px); }
+  .numbers { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .steps { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .steps li { padding: 70px 18px 18px; }
+  .steps li::before { left: 18px; top: 18px; }
+}
+</style>
+
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <div class="brand">CALIM &amp; MAGRÃO<small>CRECI 103633</small></div>
+    <a class="btn btn-sm" data-wa="visita" href="https://wa.me/5511997707388" target="_blank" rel="noopener">Falar no WhatsApp</a>
+  </div>
+</header>
+
+<main>
+<section class="hero band">
+  <div class="wrap">
+    <div class="copy">
+      <span class="pill"><i aria-hidden="true"></i>Restam poucas unidades</span>
+      <p class="eyebrow" style="margin-top:20px;color:var(--deep-muted)">Villagio dos Eucaliptos · Medeiros, Jundiaí</p>
+      <h1>Sua casa com <em>quintal só seu</em>, aos pés da Serra do Japi.</h1>
+      <p class="lead">Sobrado de 2 dormitórios com suíte, quartos separados da área social e quintal privativo. Tudo isso dentro de um condomínio fechado com lazer completo.</p>
+      <div class="offer">
+        <span class="from">A partir de</span>
+        <b>R$ 538.000*</b>
+        <p>Desconto especial para negociação direta com o corretor.</p>
+      </div>
+      <div class="cta-row">
+        <a class="btn btn-main" data-wa="desconto" href="https://wa.me/5511997707388" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.6.4.1.1.1.8-.1 1.4Z"/></svg>Quero o desconto especial</a>
+        <a class="btn btn-ghost" data-wa="visita" href="https://wa.me/5511997707388" target="_blank" rel="noopener">Agendar visita ao decorado</a>
+      </div>
+      <ul class="badges">
+        <li>Quintal privativo</li><li>Sobrado</li><li>Suíte</li><li>Condomínio fechado</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<div class="urgent band">
+  <div class="wrap">
+    <p>Restam poucas unidades<span>Condição especial direto com o corretor, enquanto houver disponibilidade.</span></p>
+    <a class="btn" data-wa="garantir" href="https://wa.me/5511997707388" target="_blank" rel="noopener">Garantir a minha</a>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Conheça o decorado</p>
+    <h2 class="big" style="margin-top:12px">Veja como é por dentro.</h2>
+    <p class="lede">Deslize para ver sala, cozinha, quartos, banheiro e o quintal da sua futura casa.</p>
+    <div class="rail" id="rail" tabindex="0" aria-label="Fotos do decorado">
+      <figure><img src="img/sala.jpg" alt="Sala integrada com escada para o andar de cima" width="464" height="313"><figcaption>Sala integrada</figcaption></figure>
+      <figure><img src="img/quintal.jpg" alt="Quintal privativo com deck, guarda-sol e mesa" width="466" height="313" loading="lazy"><figcaption>Quintal privativo</figcaption></figure>
+      <figure><img src="img/cozinha.jpg" alt="Cozinha com bancada e armários" width="445" height="313" loading="lazy"><figcaption>Cozinha</figcaption></figure>
+      <figure><img src="img/suite.jpg" alt="Suíte com closet e cama de casal" width="466" height="316" loading="lazy"><figcaption>Suíte</figcaption></figure>
+      <figure><img src="img/quarto-kids.jpg" alt="Quarto infantil com beliche e escrivaninha" width="460" height="316" loading="lazy"><figcaption>Quarto kids</figcaption></figure>
+      <figure><img src="img/banheiro.jpg" alt="Banheiro com box e bancada" width="477" height="313" loading="lazy"><figcaption>Banheiro</figcaption></figure>
+    </div>
+    <div class="rail-ctl">
+      <button type="button" id="prev" aria-label="Foto anterior">&larr;</button>
+      <button type="button" id="next" aria-label="Próxima foto">&rarr;</button>
+      <span>Imagens meramente ilustrativas</span>
+    </div>
+  </div>
+</section>
+
+<section class="alt band">
+  <div class="wrap">
+    <p class="eyebrow">O grande diferencial</p>
+    <h2 class="big" style="margin-top:12px">Apartamento não tem quintal. Aqui, tem o seu.</h2>
+    <div class="split" style="margin-top:28px">
+      <div>
+        <p class="lede" style="margin-top:0">Um espaço aberto e privativo, só da sua família. Para as crianças correrem, o pet respirar e o churrasco de domingo acontecer na sua casa, do seu jeito.</p>
+        <div class="compare">
+          <div class="no"><strong>No apartamento</strong>Varanda pequena, vizinho em cima e embaixo, regras para tudo.</div>
+          <div class="yes"><strong>No Villagio</strong>Casa sua, com espaço aberto e privativo logo ali fora.</div>
+        </div>
+      </div>
+      <figure>
+        <img src="img/quintal.jpg" alt="Quintal privativo com deck, guarda-sol, mesa e sofá redondo cercado de verde" width="466" height="313" loading="lazy">
+        <figcaption class="note-img">Quintal privativo. Imagem meramente ilustrativa.</figcaption>
+      </figure>
+    </div>
+    <div class="grid three">
+      <div class="card"><h3>Liberdade para os filhos</h3><p>Brincar ao ar livre, na porta de casa, sem depender de elevador nem de horário de área comum.</p></div>
+      <div class="card"><h3>Seu pet em casa de verdade</h3><p>Ele tem onde correr, tomar sol e descansar, e você tem tranquilidade para sair e voltar.</p></div>
+      <div class="card"><h3>Seu cantinho, do seu jeito</h3><p>Plantas, horta, mesa para os amigos, rede ao fim do dia. O espaço é seu para usar como quiser.</p></div>
+    </div>
+    <div class="cta-row"><a class="btn btn-main" data-wa="quintal" href="https://wa.me/5511997707388" target="_blank" rel="noopener">Quero ver o quintal de perto</a></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Sobrado em dois pavimentos</p>
+    <h2 class="big" style="margin-top:12px">Espaço que rende mais, silêncio onde importa.</h2>
+    <p class="lede">O sobrado aproveita cada metro e, ao dividir a casa em dois andares, amplia a sensação de espaço. A vida em família fica embaixo. O descanso fica no andar de cima.</p>
+    <div class="floors">
+      <div class="floor up">
+        <span class="tag">Andar de cima</span>
+        <h3>Descanso e privacidade</h3>
+        <ul><li>Suíte</li><li>2º dormitório</li><li>Banheiro</li></ul>
+        <p>Os quartos ficam separados da área social: quem quer dormir, dorme em paz, mesmo com visita em casa.</p>
+        <div class="pics">
+          <img src="img/suite.jpg" alt="Suíte com closet" width="466" height="316" loading="lazy">
+          <img src="img/quarto-kids.jpg" alt="Quarto infantil com beliche" width="460" height="316" loading="lazy">
+        </div>
+      </div>
+      <div class="floor">
+        <span class="tag">Térreo</span>
+        <h3>Vida social e convivência</h3>
+        <ul><li>Sala</li><li>Cozinha</li><li>Acesso ao quintal</li></ul>
+        <p>Receber, cozinhar e conviver em um só andar, com saída direta para o seu espaço ao ar livre.</p>
+        <div class="pics one">
+          <img src="img/sala.jpg" alt="Sala integrada com escada" width="464" height="313" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="serra band on-deep">
+  <svg class="ridge" viewBox="0 0 800 200" preserveAspectRatio="none" aria-hidden="true">
+    <path d="M0 200 L0 130 L90 80 L170 120 L270 40 L370 110 L470 60 L580 120 L680 70 L800 125 L800 200Z" fill="var(--serra2)"/>
+  </svg>
+  <div class="wrap">
+    <p class="eyebrow">Natureza na vizinhança</p>
+    <h2 class="big" style="margin-top:12px">Pertinho da Serra do Japi, o pulmão verde de Jundiaí.</h2>
+    <p class="lede">A Serra do Japi é amplamente reconhecida como o principal pulmão verde e a maior reserva de ar puro da região de Jundiaí. Morar perto dela é acordar com clima de interior e ruas arborizadas, sem abrir mão da estrutura da cidade.</p>
+    <div class="facts">
+      <div><b>Ar mais puro</b><span>Vista para a Serra do Japi e muito verde ao redor.</span></div>
+      <div><b>Bairro que cresce</b><span>Medeiros reúne escolas, comércio e serviços por perto.</span></div>
+      <div><b>Fácil de chegar</b><span>Acesso rápido às rodovias Anhanguera e Bandeirantes.</span></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <p class="eyebrow">Condomínio fechado</p>
+    <h2 class="big" style="margin-top:12px">Lazer completo na porta de casa.</h2>
+    <p class="lede">São 266 casas em um terreno de mais de 46 mil m², com segurança e áreas para toda a família aproveitar.</p>
+    <div class="lazer">
+      <figure><img src="img/lazer-piscina.jpg" alt="Piscinas adulto e infantil" width="189" height="114" loading="lazy"><figcaption>Piscinas adulto e infantil</figcaption></figure>
+      <figure><img src="img/lazer-quadra.jpg" alt="Quadra de esportes" width="189" height="114" loading="lazy"><figcaption>Quadra</figcaption></figure>
+      <figure><img src="img/lazer-pet.jpg" alt="Pet place" width="189" height="114" loading="lazy"><figcaption>Pet place</figcaption></figure>
+      <figure><img src="img/lazer-academia.jpg" alt="Academia" width="189" height="114" loading="lazy"><figcaption>Academia</figcaption></figure>
+      <figure><img src="img/lazer-playground.jpg" alt="Playground" width="189" height="114" loading="lazy"><figcaption>Playground</figcaption></figure>
+      <figure><img src="img/lazer-churrasqueira.jpg" alt="Churrasqueira" width="189" height="114" loading="lazy"><figcaption>Churrasqueira</figcaption></figure>
+      <figure><img src="img/lazer-salao.jpg" alt="Salão de festas com forno de pizza" width="189" height="114" loading="lazy"><figcaption>Salão de festas com forno de pizza</figcaption></figure>
+    </div>
+    <p class="chips-title">E ainda:</p>
+    <ul class="chips" style="margin-top:12px">
+      <li>Solarium</li><li>Espaço fitness</li><li>Pomar</li><li>Horta</li><li>Praça e espaço piquenique</li>
+    </ul>
+    <div class="numbers">
+      <div><b>50 a 58 m²</b><span>área privativa</span></div>
+      <div><b>2</b><span>dormitórios, com suíte</span></div>
+      <div><b>2</b><span>pavimentos</span></div>
+      <div><b>266</b><span>casas no condomínio</span></div>
+    </div>
+  </div>
+</section>
+
+<section class="alt band">
+  <div class="wrap">
+    <p class="eyebrow">Como funciona</p>
+    <h2 class="big" style="margin-top:12px">Em três passos você conhece sua futura casa.</h2>
+    <ol class="steps">
+      <li><b>Chame no WhatsApp</b><span>Fale com o Calim, tire suas dúvidas e peça a tabela e as plantas.</span></li>
+      <li><b>Receba o desconto especial</b><span>Valores, formas de pagamento e simulação direto com o corretor.</span></li>
+      <li><b>Visite o decorado</b><span>Conheça o sobrado de perto e imagine a sua família ali.</span></li>
+    </ol>
+    <p class="local">Stand de vendas: R. Ângelo Corradini, 40, Vila Nambi, Jundiaí. Agende o seu horário antes de ir.</p>
+    <div class="cta-row"><a class="btn btn-main" data-wa="agendar" href="https://wa.me/5511997707388" target="_blank" rel="noopener">Agendar minha visita</a></div>
+  </div>
+</section>
+
+<section class="final band on-deep">
+  <div class="wrap">
+    <span class="pill"><i aria-hidden="true"></i>Restam poucas unidades</span>
+    <h2 class="big">Quintal, sobrado e Serra do Japi. Vem conhecer.</h2>
+    <p class="lede">A partir de R$ 538.000, com desconto especial direto com o corretor. Chame o Calim agora, sem fila e sem enrolação.</p>
+    <div class="cta-row"><a class="btn btn-main" data-wa="desconto" href="https://wa.me/5511997707388" target="_blank" rel="noopener"><svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.6.4.1.1.1.8-.1 1.4Z"/></svg>Chamar no WhatsApp</a></div>
+    <p class="phone">WhatsApp: <b>(11) 99770-7388</b></p>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p class="who">CALIM &amp; MAGRÃO · CRECI 103633</p>
+    <p>Página de divulgação de corretores de imóveis. O empreendimento Villagio dos Eucaliptos é uma incorporação da Emccamp. *Valor a partir de R$ 538.000, com desconto especial mediante negociação direta com o corretor, sujeito a alteração, análise de crédito e disponibilidade de unidades.</p>
+    <p>Imagens e ilustrações meramente ilustrativas. Os empreendimentos serão entregues com os materiais de acabamento e especificações constantes no memorial de incorporação e projetos aprovados, os quais prevalecem sobre as concepções artísticas. Por se tratar de imóvel a ser construído, as características gerais poderão sofrer alteração sem aviso prévio. Consulte um corretor.</p>
+  </div>
+</footer>
+
+<a class="float" data-wa="visita" href="https://wa.me/5511997707388" target="_blank" rel="noopener" aria-label="Chamar no WhatsApp">
+  <svg class="wa-ico" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.8 14.1c-.2.7-1.4 1.3-2 1.4-.5.1-1.2.1-1.9-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3s.8-2.1 1-2.4c.3-.3.6-.3.8-.3h.6c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .6l-.4.6-.4.5c-.1.2-.3.4-.1.7.2.3.8 1.3 1.7 2.1 1.2 1 2.2 1.4 2.5 1.5.3.1.5.1.7-.1l1-1.2c.2-.3.4-.2.7-.1l2.1 1c.3.1.5.2.6.4.1.1.1.8-.1 1.4Z"/></svg>
+  WhatsApp
+</a>
+
+<script>
+(function () {
+  var number = "5511997707388";
+  var msgs = {
+    visita: "Olá, Calim! Vi o Villagio dos Eucaliptos e quero agendar uma visita ao decorado.",
+    desconto: "Olá, Calim! Vi que restam poucas unidades do Villagio dos Eucaliptos. Quero saber do desconto especial.",
+    garantir: "Olá, Calim! Quero garantir uma unidade do Villagio dos Eucaliptos. Pode me atender?",
+    quintal: "Olá, Calim! Me interessei pelo quintal privativo do Villagio dos Eucaliptos. Pode me passar mais detalhes?",
+    agendar: "Olá, Calim! Quero agendar uma visita ao stand do Villagio dos Eucaliptos."
+  };
+  var links = document.querySelectorAll("[data-wa]");
+  for (var i = 0; i < links.length; i++) {
+    var key = links[i].getAttribute("data-wa");
+    links[i].href = "https://wa.me/" + number + "?text=" + encodeURIComponent(msgs[key] || msgs.visita);
+  }
+  var rail = document.getElementById("rail");
+  function step(dir) {
+    var first = rail.querySelector("figure");
+    var w = first ? first.getBoundingClientRect().width + 14 : 300;
+    rail.scrollBy({ left: dir * w, behavior: "smooth" });
+  }
+  document.getElementById("prev").addEventListener("click", function () { step(-1); });
+  document.getElementById("next").addEventListener("click", function () { step(1); });
+  rail.addEventListener("keydown", function (e) {
+    if (e.key === "ArrowRight") { e.preventDefault(); step(1); }
+    if (e.key === "ArrowLeft") { e.preventDefault(); step(-1); }
+  });
+})();
+</script>
+
+</body>
+</html>
